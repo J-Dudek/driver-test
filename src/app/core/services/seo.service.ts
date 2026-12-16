@@ -29,7 +29,8 @@ export class SeoService {
         while (route.firstChild) route = route.firstChild;
 
         const path = this.router.parseUrl(this.router.url).root.children['primary']?.toString() ?? '';
-        const url = `${SITE_URL}/${path}`;
+        // Netlify sert les pages pré-rendues avec un « / » final et y redirige la forme courte.
+        const url = path ? `${SITE_URL}/${path}/` : `${SITE_URL}/`;
         const title = this.document.title;
         const description: string | undefined = route.data['description'];
 

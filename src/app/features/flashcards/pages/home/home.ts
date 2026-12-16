@@ -1,7 +1,7 @@
 import {ChangeDetectionStrategy, Component, computed, DestroyRef, HostListener, inject, OnInit, PLATFORM_ID, signal} from '@angular/core';
 import {isPlatformBrowser} from '@angular/common';
 import {FormsModule} from '@angular/forms';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import {QuestionService} from '../../../../core/services/question.service';
 import {QuestionGroup} from '../../../../core/models/question-group.model';
 
@@ -14,7 +14,7 @@ const QUESTION_KINDS = ['Vérification', 'Sécurité routière', 'Premiers secou
     selector: 'app-home',
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: true,
-    imports: [FormsModule],
+    imports: [FormsModule, RouterLink],
     templateUrl: './home.html',
     styleUrls: ['./home.scss']
 })

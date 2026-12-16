@@ -20,6 +20,14 @@ export const routes: Routes = [
         }
     },
     {
+        path: 'fiches',
+        loadComponent: () => import('./features/flashcards/pages/sheets/sheets').then(m => m.Sheets),
+        title: 'Vérifications du permis B : les 100 questions et réponses — Quiz Permis',
+        data: {
+            description: "Toutes les questions et réponses des 100 fiches de l'examen pratique du permis B : vérifications du véhicule, sécurité routière et premiers secours."
+        }
+    },
+    {
         path: '**',
         redirectTo: ''
     }

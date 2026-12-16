@@ -14,5 +14,7 @@
   Cache-Control: no-cache
 /about/index.html
   Cache-Control: no-cache
+/fiches/index.html
+  Cache-Control: no-cache
 /manifest.webmanifest
   Cache-Control: no-cache

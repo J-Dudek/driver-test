@@ -9,6 +9,8 @@
     <nav [class.is-open]="menuOpen()" aria-label="Navigation principale" class="j6n-nav" id="nav-principale">
         <a (click)="closeMenu()" [routerLinkActiveOptions]="{exact: true}" ariaCurrentWhenActive="page"
            class="j6n-nav__link" routerLink="/" routerLinkActive="is-active">Quiz</a>
+        <a (click)="closeMenu()" ariaCurrentWhenActive="page" class="j6n-nav__link" routerLink="/fiches"
+           routerLinkActive="is-active">Les 100 fiches</a>
         <a (click)="closeMenu()" ariaCurrentWhenActive="page" class="j6n-nav__link" routerLink="/about"
            routerLinkActive="is-active">À propos</a>
         <a (click)="closeMenu()" [href]="pdfUrl" class="j6n-nav__link" rel="noopener noreferrer" target="_blank">
