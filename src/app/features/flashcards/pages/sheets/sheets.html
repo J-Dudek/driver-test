@@ -1,0 +1,24 @@
+<div class="j6n-container j6n-stack sheets">
+    <section>
+        <p class="j6n-eyebrow">Examen pratique · permis B</p>
+        <h1>Les {{ groups.length }} fiches, questions et réponses</h1>
+        <p class="j6n-muted">
+            Chaque fiche réunit une vérification du véhicule, une question de sécurité routière et une question de
+            premiers secours. Pour vous tester sans voir les réponses, passez par le
+            <a routerLink="/">quiz</a>.
+        </p>
+    </section>
+
+    @for (group of groups; track group.numero) {
+        <section [attr.aria-labelledby]="'fiche-' + group.numero" class="j6n-card">
+            <h2 [id]="'fiche-' + group.numero" class="sheets__title">Fiche {{ group.numero }}</h2>
+            <dl class="sheets__list">
+                @for (question of group.questions; track $index) {
+                    <dt>{{ question.question }}</dt>
+                    <dd>{{ question.answer }}</dd>
+                }
+            </dl>
+            <a [queryParams]="{fiche: group.numero}" routerLink="/">Réviser la fiche {{ group.numero }}</a>
+        </section>
+    }
+</div>
